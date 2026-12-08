@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#245b78">
+
+    <title>ICU Nursing Toolbox</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon-180.png">
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="藥物計算機">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <h1>ICU Nursing Toolbox</h1>
+        <p>藥物最大劑量速算助手</p>
+    </header>
+
+    <main class="container">
+
+        <!-- 病人體重輸入區 -->
+        <section class="weight-card">
+
+            <label for="weight">
+                病人體重 Body Weight
+            </label>
+
+            <div class="weight-input-group">
+
+                <input type="number" id="weight" placeholder="請輸入體重" inputmode="decimal" min="0" step="any"
+                    autocomplete="off">
+
+                <span class="weight-unit">kg</span>
+
+                <button type="button" id="reset">
+                    清除
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- 開發測試提醒 -->
+        <div class="notice">
+            開發測試版本｜尚未完成臨床驗證，不可作為給藥依據。
+        </div>
+
+        <!-- 藥物卡片顯示區 -->
+        <section id="drug-list"></section>
+
+        <footer class="app-footer">
+            ICU Nursing Toolbox · Version 1.0
+        </footer>
+
+    </main>
+
+    <!-- 載入藥物資料庫 -->
+    <script src="drugs.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .then(() => {
+                        console.log("Service Worker 註冊成功");
+                    })
+                    .catch((error) => {
+                        console.error("Service Worker 註冊失敗", error);
+                    });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
