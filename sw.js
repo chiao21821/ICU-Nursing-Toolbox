@@ -1,4 +1,4 @@
-const CACHE_NAME = "icu-toolbox-v6";
+const CACHE_NAME = "icu-toolbox-v7";
 
 const FILES_TO_CACHE = [
     "./",
