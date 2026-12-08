@@ -1,4 +1,4 @@
-const CACHE_NAME = "icu-toolbox-v3";
+const CACHE_NAME = "icu-toolbox-v6";
 
 const FILES_TO_CACHE = [
     "./",
@@ -13,94 +13,76 @@ const FILES_TO_CACHE = [
     "./icon-512.png"
 ];
 
-
-// 安裝 Service Worker
-
-self.addEventListener("install", (event) => {
-
+// 安裝新版並建立完整快取
+self.addEventListener("install", event => {
     event.waitUntil(
-
-        caches.open(CACHE_NAME).then((cache) => {
-
-            return cache.addAll(FILES_TO_CACHE);
-
+        caches.open(CACHE_NAME).then(cache => {
+            return cache.addAll(
+                FILES_TO_CACHE.map(file =>
+                    new Request(file, {
+                        cache: "reload"
+                    })
+                )
+            );
         })
-
     );
-
 });
 
-
-// 清除舊版本快取
-
-self.addEventListener("activate", (event) => {
-
+// 啟用新版並清除舊版快取
+self.addEventListener("activate", event => {
     event.waitUntil(
-
-        caches.keys().then((cacheNames) => {
-
+        caches.keys().then(cacheNames => {
             return Promise.all(
-
-                cacheNames.map((cacheName) => {
-
+                cacheNames.map(cacheName => {
                     if (
                         cacheName.startsWith("icu-toolbox-") &&
                         cacheName !== CACHE_NAME
                     ) {
-
                         return caches.delete(cacheName);
-
                     }
-
                 })
-
             );
-
         }).then(() => self.clients.claim())
-
     );
-
 });
 
-
-// 優先讀取網路，離線時使用快取
-
-self.addEventListener("fetch", (event) => {
-
-    if (event.request.method !== "GET") {
-        return;
+// 接收使用者確認更新的指令
+self.addEventListener("message", event => {
+    if (event.data?.type === "SKIP_WAITING") {
+        self.skipWaiting();
     }
+});
 
-    if (new URL(event.request.url).origin !== self.location.origin) {
-        return;
-    }
+// 優先讀取目前版本的快取
+self.addEventListener("fetch", event => {
+    if (event.request.method !== "GET") return;
+
+    const url = new URL(event.request.url);
+
+    if (url.origin !== self.location.origin) return;
 
     event.respondWith(
+        caches.open(CACHE_NAME).then(async cache => {
+            if (event.request.mode === "navigate") {
+                const page = await cache.match("./index.html");
 
-        fetch(event.request).catch(async () => {
-
-            const cache = await caches.open(CACHE_NAME);
+                if (page) return page;
+            }
 
             const cachedResponse = await cache.match(event.request);
 
-            if (cachedResponse) {
-                return cachedResponse;
+            if (cachedResponse) return cachedResponse;
+
+            const isCoreFile = FILES_TO_CACHE.some(file =>
+                new URL(file, self.registration.scope).pathname
+                === url.pathname
+            );
+
+            if (isCoreFile) {
+                return Response.error();
             }
 
-            if (event.request.mode === "navigate") {
-
-                const fallback = await cache.match("./index.html");
-
-                if (fallback) {
-                    return fallback;
-                }
-
-            }
-
-            return Response.error();
-
+            return fetch(event.request);
         })
-
     );
-
 });
