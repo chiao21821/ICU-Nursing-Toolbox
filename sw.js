@@ -1,11 +1,12 @@
-const CACHE_NAME = "icu-toolbox-v7";
+const CACHE_NAME = "icu-toolbox-v8";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./style.css",
-    "./script.js",
     "./drugs.js",
+    "./calculator.js",
+    "./script.js",
     "./manifest.json",
     "./icon.svg",
     "./icon-180.png",
