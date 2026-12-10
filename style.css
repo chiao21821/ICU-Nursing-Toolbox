@@ -432,7 +432,9 @@ body {
     color: #245b78;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 .result-group .result-unit {
@@ -584,8 +586,8 @@ body {
     }
 
     .result-group {
-        width: 140px;
-        gap: 6px;
+        width: 180px;
+        gap: 8px;
     }
 
     .result-group .result-value {
@@ -629,7 +631,10 @@ body {
     }
 
     .result-group .result-value {
-        font-size: 22px;
+        font-size: 1.8rem;
+        font-weight: bold;
+        white-space: nowrap;
+        overflow-wrap: normal;
     }
 
 }
