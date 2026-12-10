@@ -11,6 +11,7 @@
 
     <title>ICU Nursing Toolbox</title>
 
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -26,7 +27,53 @@
     <header class="app-header">
         <h1>ICU Nursing Toolbox</h1>
         <p>藥物輸注速率計算助手</p>
+
+        <button id="theme-open" type="button" aria-label="主題設定" aria-haspopup="dialog" aria-controls="theme-dialog"
+            hidden>⚙</button>
     </header>
+
+    <dialog id="theme-dialog" aria-labelledby="theme-title">
+        <div class="theme-panel">
+            <div class="theme-toolbar">
+                <h2 id="theme-title">主題配色</h2>
+                <form method="dialog">
+                    <button id="theme-close" type="submit" autofocus>完成</button>
+                </form>
+            </div>
+            <div class="theme-grid" role="group" aria-label="內建主題">
+                <button type="button" data-palette="classic" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>經典藍白</button>
+                <button type="button" data-palette="sakura" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>日式櫻花</button>
+                <button type="button" data-palette="morandi" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>莫蘭迪綠</button>
+                <button type="button" data-palette="caramel" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>焦糖奶茶</button>
+                <button type="button" data-palette="lavender" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>薰衣草紫</button>
+                <button type="button" data-palette="haze" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>霧霾藍</button>
+                <button type="button" data-palette="mint" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>海鹽薄荷</button>
+                <button type="button" data-palette="coral" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>蜜桃珊瑚</button>
+                <button type="button" data-palette="mono" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>極簡黑白</button>
+                <button type="button" data-palette="midnight" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>午夜深藍</button>
+                <button type="button" data-palette="forest" aria-pressed="false"><span class="theme-swatch"
+                        aria-hidden="true"></span>墨色森林</button>
+            </div>
+            <div class="theme-actions">
+                <button id="theme-custom-button" type="button" data-palette="custom" aria-pressed="false">自訂顏色</button>
+                <button id="theme-reset" type="button">恢復預設</button>
+            </div>
+            <div id="theme-custom" hidden>
+                <label for="theme-color-picker">自訂主題色</label>
+                <input id="theme-color-picker" type="color" value="#245b78">
+            </div>  
+        </div>
+    </dialog>
     <div id="update-banner" hidden>
         <strong>發現新版本</strong>
 
@@ -77,7 +124,7 @@
         <section id="drug-list"></section>
 
         <footer class="app-footer">
-            ICU Nursing Toolbox · Version 1.3.1
+            ICU Nursing Toolbox · Version 1.4.0
         </footer>
 
     </main>
