@@ -784,3 +784,118 @@ body {
     padding: 2px 4px;
     border-radius: 4px;
 }
+
+/* =========================
+   Version 1.5.0 藥物即時搜尋
+========================= */
+
+.search-card {
+    background-color: var(--theme-surface, #ffffff);
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.search-card label {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: var(--theme-text, #263747);
+}
+
+.search-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--theme-border, #cbd5e1);
+    border-radius: 10px;
+    background-color: var(--theme-surface, #ffffff);
+}
+
+.search-input-group:focus-within {
+    border-color: var(--theme-accent, #245b78);
+    outline: 2px solid var(--theme-accent, #245b78);
+    outline-offset: 1px;
+}
+
+.search-icon {
+    flex-shrink: 0;
+    color: var(--theme-secondary, #64748b);
+}
+
+#drug-search {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--theme-text, #263747);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+#drug-search::placeholder {
+    color: var(--theme-secondary, #64748b);
+    opacity: 1;
+}
+
+#search-clear {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--theme-secondary, #64748b);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#search-clear:hover {
+    background-color: var(--theme-subtle, #e8eef3);
+}
+
+#search-clear:focus-visible {
+    outline: 2px solid var(--theme-accent, #245b78);
+}
+
+#search-count {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--theme-secondary, #64748b);
+}
+
+#search-empty {
+    padding: 24px 12px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--theme-secondary, #64748b);
+}
+
+#search-clear[hidden],
+#search-empty[hidden],
+.drug-card[hidden],
+.category-title[hidden] {
+    display: none !important;
+}
+
+/* 手機版搜尋欄調整 */
+
+@media (max-width: 400px) {
+
+    .search-card {
+        padding: 16px;
+    }
+
+    .search-input-group {
+        gap: 8px;
+    }
+
+}

@@ -1493,7 +1493,124 @@ resetButton.addEventListener("click", () => {
 // =========================
 
 renderDrugs();
+// =========================
+// Version 1.5.0 藥物即時搜尋
+// =========================
 
+const drugSearchInput =
+    document.getElementById("drug-search");
+
+const searchClearButton =
+    document.getElementById("search-clear");
+
+const searchCount =
+    document.getElementById("search-count");
+
+const searchEmpty =
+    document.getElementById("search-empty");
+
+
+// 即時篩選藥物
+
+function filterDrugs() {
+
+    const keyword =
+        drugSearchInput.value.trim().toLowerCase();
+
+    const cards =
+        drugList.querySelectorAll(".drug-card");
+
+    const categoryTitles =
+        drugList.querySelectorAll(".category-title");
+
+    let visibleCount = 0;
+
+    // 依照藥物名稱篩選卡片
+
+    cards.forEach(card => {
+
+        const drugName =
+            card.querySelector(".drug-name")
+                .textContent.toLowerCase();
+
+        const matched =
+            drugName.includes(keyword);
+
+        card.hidden = !matched;
+
+        if (matched) {
+            visibleCount++;
+        }
+
+    });
+
+    // 隱藏沒有符合結果的分類標題
+
+    categoryTitles.forEach(title => {
+
+        let nextElement = title.nextElementSibling;
+
+        let hasVisibleDrug = false;
+
+        while (
+            nextElement &&
+            !nextElement.classList.contains("category-title")
+        ) {
+
+            if (
+                nextElement.classList.contains("drug-card") &&
+                !nextElement.hidden
+            ) {
+                hasVisibleDrug = true;
+            }
+
+            nextElement = nextElement.nextElementSibling;
+
+        }
+
+        title.hidden = !hasVisibleDrug;
+
+    });
+
+    // 更新搜尋結果數量
+
+    searchCount.textContent =
+        `符合搜尋結果：${visibleCount} 種藥物`;
+
+    // 無搜尋結果時顯示提示
+
+    searchEmpty.hidden =
+        cards.length === 0 || visibleCount !== 0;
+
+    // 控制清除按鈕
+
+    searchClearButton.hidden =
+        drugSearchInput.value === "";
+
+}
+
+
+// 即時搜尋事件
+
+drugSearchInput.addEventListener("input", filterDrugs);
+
+
+// 清除搜尋事件
+
+searchClearButton.addEventListener("click", () => {
+
+    drugSearchInput.value = "";
+
+    filterDrugs();
+
+    drugSearchInput.focus();
+
+});
+
+
+// 初始化搜尋結果
+
+filterDrugs();
 
 // =========================
 // 開發測試版本
